@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shankar Dharel — Solicitor & Migration Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --gold: #c9a84c;
+    --gold-light: #e8cc7a;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --text: #1a1a2e;
+    --muted: #6b6b7b;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 2.2rem;
+    height: 1.6rem;
+    padding: 0;
+    position: relative;
+  }
+  .mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--navy);
+    position: absolute;
+    left: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .mobile-menu-toggle span:nth-child(1) { top: 0; }
+  .mobile-menu-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+  .mobile-menu-toggle span:nth-child(3) { bottom: 0; }
+  .mobile-menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .mobile-menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .mobile-menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(250,248,244,0.98);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem 1rem;
+    gap: 0;
+  }
+  .nav-links.mobile-open li {
+    padding: 0.75rem 0;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 5rem;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -1px; bottom: 0;
+    width: 60px;
+    background: var(--warm-white);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.6);
+    max-width: 380px;
+    margin-bottom: 3rem;
+  }
+  .hero-credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .credential-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.4rem 0.9rem;
+    width: fit-content;
+  }
+  .credential-tag span { color: rgba(245,240,232,0.5); font-size: 0.65rem; }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 7rem;
+    position: relative;
+  }
+  .hero-right::before {
+    content: '"';
+    position: absolute;
+    top: 6rem;
+    left: 5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12rem;
+    color: var(--gold);
+    opacity: 0.08;
+    line-height: 1;
+  }
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--navy);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .stat {
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--navy); }
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--cream); }
+
+  /* EXPERTISE */
+  .section {
+    padding: 7rem 5rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--navy);
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .expertise-card {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .expertise-card:nth-child(3n) { border-right: none; }
+  .expertise-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .expertise-card:hover::before { transform: scaleX(1); }
+  .expertise-card:hover { background: rgba(201,168,76,0.03); }
+  .expertise-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .expertise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+  .expertise-text {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* BACKGROUND / DARK SECTION */
+  .dark-section {
+    background: var(--navy);
+    padding: 7rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .dark-section::before {
+    content: 'SD';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .dark-section .section-title { color: var(--cream); }
+  .dark-section .section-num { opacity: 0.15; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3rem 2.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .timeline-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-org {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 0.8rem;
+  }
+  .timeline-desc {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.6);
+    max-width: 600px;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: var(--gold); }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .edu-school {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .edu-year {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--cream);
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-left .section-title { color: var(--navy); }
+  .contact-tagline {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    max-width: 400px;
+  }
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    font-size: 1.2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .contact-value:hover { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  footer .nav-logo { color: var(--cream); font-size: 1rem; }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.6s ease forwards; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-desc { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-credentials { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-quote { animation: fadeUp 0.6s 0.15s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.25s ease both; }
+  .hero-cta { animation: fadeUp 0.6s 0.35s ease both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; align-items: center; }
+    .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links { display: none; }
+    .nav-links.mobile-open { display: flex; }
+    .nav-links li { padding: 0.75rem 0; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 3rem 2rem 5rem; }
+    .section { padding: 4rem 2rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .expertise-card { border-right: none; }
+    .dark-section { padding: 4rem 2rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Shankar Dharel</div>
+  <button class="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Melbourne, Australia</div>
+    <h1 class="hero-name">Shankar<br><em>Dharel</em></h1>
+    <p class="hero-desc">Solicitor, Registered Migration Agent, and Entrepreneur with over a decade of experience guiding individuals and businesses through Australia's legal and immigration landscape.</p>
+    <div class="hero-credentials">
+      <div class="credential-tag">⚖️ Solicitor — Australia <span>BTT Lawyers</span></div>
+      <div class="credential-tag">🌏 MARN 2217794 <span>Registered Migration Agent</span></div>
+      <div class="credential-tag">🇳🇿 Licence 202401233 <span>NZ Immigration Adviser</span></div>
+      <div class="credential-tag">🎓 QEAC K380 <span>Education Agent</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="hero-quote">"Empowering individuals to navigate new horizons — through law, migration, and education."</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Active Licences</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1K+</div>
+        <div class="stat-label">Professional Network</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section" id="expertise">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">Areas of Expertise</h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="expertise-icon">⚖️</div>
+      <div class="expertise-title">Legal Practice</div>
+      <p class="expertise-text">Practising solicitor at BTT Lawyers specialising in civil litigation, commercial law, property, family law, and employment law across Victorian courts.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🌏</div>
+      <div class="expertise-title">Australian Migration</div>
+      <p class="expertise-text">Registered Migration Agent (MARN 2217794) with deep expertise in skilled migration, employer-sponsored visas, partner visas, and Administrative Review Tribunal matters.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🇳🇿</div>
+      <div class="expertise-title">New Zealand Immigration</div>
+      <p class="expertise-text">Licensed NZ Immigration Adviser (202401233) providing pathway advice and application support for individuals seeking to live and work in New Zealand.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🎓</div>
+      <div class="expertise-title">International Education</div>
+      <p class="expertise-text">Qualified Education Agent Counsellor (QEAC K380) with 10+ years placing international students from Nepal, India, Philippines and Myanmar into Australian institutions.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🏫</div>
+      <div class="expertise-title">AEC Academy</div>
+      <p class="expertise-text">Founder of AEC Academy — delivering structured, compliance-focused training programs for emerging education and migration professionals across the sector.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🤝</div>
+      <div class="expertise-title">Industry Leadership</div>
+      <p class="expertise-text">Vice President of the Australian Education Consultants' Alliance (AECA), advocating for ethical practice and professional standards in the international education sector.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="dark-section" id="experience">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">Career Journey</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2026 – Present</div>
+      <div class="timeline-role">Solicitor</div>
+      <div class="timeline-org">BTT Lawyers · Preston, Victoria</div>
+      <p class="timeline-desc">Practising solicitor providing legal services across civil litigation, property, commercial, family, and employment law matters.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2025 – Present</div>
+      <div class="timeline-role">Founder</div>
+      <div class="timeline-org">AEC Academy · Hybrid</div>
+      <p class="timeline-desc">Founded AEC Academy to address the growing need for skilled, ethical education and migration professionals — delivering structured training in counselling, visa processes, compliance, and client care.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Oct 2024 – Present</div>
+      <div class="timeline-role">Licensed NZ Immigration Adviser</div>
+      <div class="timeline-org">MaxiMax Education and Migration Services · Licence 202401233</div>
+      <p class="timeline-desc">Providing New Zealand immigration pathway advice alongside existing Australian migration services.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2024 – Present</div>
+      <div class="timeline-role">Vice President</div>
+      <div class="timeline-org">Australian Education Consultants' Alliance (AECA)</div>
+      <p class="timeline-desc">Representing and advocating for education consultants across Australia at an industry leadership level.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2017 – Present</div>
+      <div class="timeline-role">Director</div>
+      <div class="timeline-org">MaxiMax Education and Migration Services · Melbourne</div>
+      <p class="timeline-desc">Founded and built a leading education and migration agency with offices in Melbourne, Yangon, and Mandalay. Recruiting students from Nepal, India, Philippines, and Myanmar into Australian institutions with a strong focus on compliance and quality.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">May 2007 – Apr 2011</div>
+      <div class="timeline-role">Teacher</div>
+      <div class="timeline-org">Daisy English Higher Secondary Boarding School · Nepal</div>
+      <p class="timeline-desc">Where the journey began — motivating students, building foundations, and discovering a passion for guiding people toward their potential.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Education & Qualifications</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-school">The College of Law Australia</div>
+      <div class="edu-degree">Graduate Diploma of Legal Practice (GDLP)</div>
+      <div class="edu-year">Aug 2025 – Jan 2026</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Victoria University</div>
+      <div class="edu-degree">Bachelor of Laws (Honours)</div>
+      <div class="edu-year">Feb 2023 – Jul 2025</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Western Sydney University</div>
+      <div class="edu-degree">Graduate Diploma in Australian Migration Law</div>
+      <div class="edu-year">Jun 2020 – Jul 2021</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Kaplan Professional</div>
+      <div class="edu-degree">Certificate IV in Finance and Mortgage Broking</div>
+      <div class="edu-year">2015 – 2016</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Master of Business Studies</div>
+      <div class="edu-degree">Business Administration & Management</div>
+      <div class="edu-year">2011 – 2013</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">International College</div>
+      <div class="edu-degree">Bachelor of Business Studies — Accounting & Management</div>
+      <div class="edu-year">Undergraduate</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="section-header" style="margin-bottom:1rem;">
+      <div class="section-num" style="color:var(--gold);opacity:0.3;">04</div>
+      <h2 class="section-title">Let's Connect</h2>
+    </div>
+    <p class="contact-tagline">Whether you need legal advice, migration assistance, or are looking to connect professionally — reach out and let's start a conversation.</p>
+  </div>
+  <div class="contact-items">
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Greater Melbourne Area, Victoria, Australia</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🏢</div>
+      <div>
+        <div class="contact-label">Current Practice</div>
+        <div class="contact-value">BTT Lawyers, Preston VIC</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🌐</div>
+      <div>
+        <div class="contact-label">Business Website</div>
+        <a href="https://www.maximax.com.au" class="contact-value" target="_blank">www.maximax.com.au</a>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">💼</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/shankar-dharel/" class="contact-value" target="_blank">linkedin.com/in/shankar-dharel</a>
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <a href="https://www.linkedin.com/in/shankar-dharel/" target="_blank" class="btn-primary">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="nav-logo">Shankar Dharel</div>
+  <div class="footer-copy">© 2026 · Solicitor · Migration Agent · Educator</div>
+</footer>
+
+<script>
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      menuToggle.classList.toggle('open');
+      navLinks.classList.toggle('mobile-open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
